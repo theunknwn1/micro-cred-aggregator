@@ -1,0 +1,64 @@
+{
+  "user1": {
+    "id": "user1",
+    "name": "Alex Chen",
+    "email": "alex.chen@email.com",
+    "joinDate": "2023-01-15",
+    "totalCertificates": 3,
+    "totalHours": 365,
+    "profileImage": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+    "bio": "Full-stack developer and data scientist with expertise in machine learning and cloud computing.",
+    "location": "San Francisco, CA",
+    "certificates": [
+      {
+        "id": "cert_001",
+        "courseName": "Google Data Analytics Professional Certificate",
+        "platform": "Coursera",
+        "institution": "Google",
+        "completionDate": "2024-08-15",
+        "verificationStatus": "Verified",
+        "duration": "6 months",
+        "hours": 180,
+        "grade": "98%",
+        "skills": ["Data Analysis", "SQL", "Tableau", "R Programming"]
+      },
+      {
+        "id": "cert_002",
+        "courseName": "Full Stack Web Development Bootcamp",
+        "platform": "Udemy",
+        "institution": "Udemy",
+        "completionDate": "2024-07-22",
+        "verificationStatus": "Verified",
+        "duration": "65 hours",
+        "hours": 65,
+        "grade": "100%",
+        "skills": ["HTML5", "CSS3", "JavaScript", "React.js", "Node.js"]
+      }
+    ]
+  },
+  "user2": {
+    "id": "user2",
+    "name": "Sarah Johnson",
+    "email": "sarah.j@email.com",
+    "joinDate": "2022-09-20",
+    "totalCertificates": 2,
+    "totalHours": 180,
+    "profileImage": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
+    "bio": "Digital marketing specialist with expertise in design and data-driven campaigns.",
+    "location": "New York, NY",
+    "certificates": [
+      {
+        "id": "cert_003",
+        "courseName": "Digital Marketing Nanodegree",
+        "platform": "Udacity",
+        "institution": "Udacity",
+        "completionDate": "2024-08-30",
+        "verificationStatus": "Verified",
+        "duration": "4 months",
+        "hours": 120,
+        "grade": "Excellent",
+        "skills": ["Digital Marketing", "SEO", "Google Analytics"]
+      }
+    ]
+  }
+}

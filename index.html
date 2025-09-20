@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CertiFolio Pro | Professional Certificate Portfolio Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #10b981;
+            --secondary-dark: #059669;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --info: #3b82f6;
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-900);
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header */
+        .app-header {
+            background: var(--gradient-hero);
+            color: var(--white);
+            padding: 2rem 0 1rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .app-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300"><defs><radialGradient id="grad" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:rgba(255,255,255,0.1)"/><stop offset="100%" style="stop-color:rgba(255,255,255,0.02)"/></radialGradient></defs><circle fill="url(%23grad)" cx="200" cy="100" r="150"/><circle fill="url(%23grad)" cx="800" cy="200" r="200"/></svg>') no-repeat center;
+            background-size: cover;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .brand-info h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+            background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.8) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .brand-info .tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .sync-status {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.875rem;
+        }
+        
+        .sync-indicator {
+            width: 8px;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+        
+        .user-menu {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .user-menu:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* Navigation */
+        .main-nav {
+            background: var(--white);
+            border-radius: 2rem 2rem 0 0;
+            margin-top: -1rem;
+            position: relative;
+            z-index: 10;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .nav-container {
+            display: flex;
+            padding: 0;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 1.5rem 2rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2rem 2rem 0 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        
+        .nav-tab::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-tab.active::before {
+            width: 60%;
+        }
+        
+        .nav-tab.active {
+            color: var(--primary);
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(59, 130, 246, 0.02) 100%);
+        }
+        
+        .nav-tab:hover:not(.active) {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.02);
+        }
+        
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            padding: 3rem 0;
+            background: var(--white);
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 2rem;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        /* Enhanced Cards */
+        .card {
+            background: var(--white);
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--gray-100);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-2px);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--white);
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-100);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .stat-card:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-4px);
+        }
+        
+        .stat-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-info h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            line-height: 1;
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+        
+        /* Form Elements */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-input,
+        .form-textarea {
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+        }
+        
+        /* Platform Cards */
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .platform-card {
+            background: var(--white);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 2px solid var(--gray-100);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .platform-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .platform-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-4px);
+        }
+        
+        .platform-card.connected {
+            border-color: var(--secondary);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, var(--white) 100%);
+        }
+        
+        .platform-card.connected::before {
+            background: var(--gradient-secondary);
+            transform: scaleX(1);
+        }
+        
+        .platform-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .platform-logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .platform-logo.coursera { background: linear-gradient(135deg, #0056d3 0%, #004db3 100%); }
+        .platform-logo.udemy { background: linear-gradient(135deg, #a435f0 0%, #8b2ec7 100%); }
+        .platform-logo.edx { background: linear-gradient(135deg, #02262b 0%, #001a1f 100%); }
+        .platform-logo.linkedin { background: linear-gradient(135deg, #0077b5 0%, #005c8a 100%); }
+        .platform-logo.aws { background: linear-gradient(135deg, #ff9900 0%, #e6890a 100%); }
+        .platform-logo.google { background: linear-gradient(135deg, #4285f4 0%, #3367d6 100%); }
+        
+        .platform-info h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+        
+        .platform-status {
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .status-connected { color: var(--secondary); }
+        .status-disconnected { color: var(--gray-500); }
+        
+        .platform-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1.25rem;
+            background: var(--gray-50);
+            border-radius: 1rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .btn-secondary {
+            background: var(--white);
+            color: var(--gray-700);
+            border: 2px solid var(--gray-200);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--gray-300);
+            background: var(--gray-50);
+            transform: translateY(-1px);
+        }
+        
+        .btn-success {
+            background: var(--gradient-secondary);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .btn-full { width: 100%; }
+        
+        /* Search Section */
+        .search-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .search-hero {
+            background: var(--white);
+            border-radius: 3rem;
+            padding: 3rem;
+            box-shadow: var(--shadow-2xl);
+            margin-bottom: 3rem;
+            border: 1px solid var(--gray-100);
+        }
+        
+        .search-hero h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+        }
+        
+        .search-hero p {
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+        
+        .search-form {
+            display: flex;
+            gap: 1rem;
+            background: var(--gray-50);
+            padding: 0.75rem;
+            border-radius: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--gray-100);
+            transition: all 0.3s ease;
+        }
+        
+        .search-form:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 1.25rem 1.5rem;
+            border: none;
+            border-radius: 1rem;
+            font-size: 1rem;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .search-btn {
+            padding: 1.25rem 2.5rem;
+            background: var(--gradient-primary);
+            color: var(--white);
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        /* Demo Users */
+        .demo-users {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .demo-user-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 2rem;
+            border: 2px solid var(--gray-100);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+        }
+        
+        .demo-user-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .demo-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            background: var(--gradient-primary);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .demo-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+        
+        .demo-title {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+        }
+        
+        .demo-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            font-weight: 600;
+        }
+        
+        /* Certificates */
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .certificate-card {
+            background: var(--white);
+            border-radius: 2rem;
+            overflow: hidden;
+            border: 2px solid var(--gray-100);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        
+        .certificate-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-2xl);
+            border-color: var(--primary);
+        }
+        
+        .cert-header {
+            height: 140px;
+            position: relative;
+            background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        .cert-badges {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .cert-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .platform-badge {
+            background: var(--white);
+            color: var(--gray-800);
+        }
+        
+        .status-badge {
+            color: var(--white);
+        }
+        
+        .status-verified { background: var(--success); }
+        .status-pending { background: var(--accent); }
+        .status-expired { background: var(--danger); }
+        
+        .cert-content {
+            padding: 2rem;
+        }
+        
+        .cert-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--gray-900);
+            line-height: 1.4;
+        }
+        
+        .cert-institution {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cert-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .meta-label {
+            color: var(--gray-500);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+        
+        .meta-value {
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+        
+        .cert-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .skill-tag {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .sidebar-card {
+            background: var(--white);
+            border-radius: 2rem;
+            padding: 1.75rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-100);
+        }
+        
+        .sidebar-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+        }
+        
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--gray-200);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            font-weight: 600;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            max-width: 400px;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .notification.success {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+        
+        .notification.error {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+        
+        .notification.info {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Error/Success Messages */
+        .error {
+            background: linear-gradient(135deg, #fef2f2 0%, #fef7f7 100%);
+            border: 2px solid #fecaca;
+            color: #dc2626;
+            padding: 1.5rem 2rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .success {
+            background: linear-gradient(135deg, #f0fdf4 0%, #f7fef7 100%);
+            border: 2px solid #bbf7d0;
+            color: #166534;
+            padding: 1.5rem 2rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        /* Activity Feed */
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 1rem;
+            margin-bottom: 0.75rem;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+        
+        .activity-content h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+        
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+        
+        /* Quick Stats */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .quick-stat {
+            text-align: center;
+            padding: 1.25rem;
+            background: var(--gray-50);
+            border-radius: 1rem;
+        }
+        
+        .quick-stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+        
+        .quick-stat-label {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        /* Skills and Platforms */
+        .skills-cloud, .platforms-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .skill-item, .platform-item {
+            background: var(--gray-100);
+            color: var(--gray-800);
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-item:hover, .platform-item:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                display: grid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 0 1rem; }
+            .header-content { flex-direction: column; text-align: center; }
+            .brand-info h1 { font-size: 2rem; }
+            .nav-tab { padding: 1rem; font-size: 0.875rem; }
+            .form-grid, .platforms-grid { grid-template-columns: 1fr; }
+            .search-form { flex-direction: column; }
+            .certificates-grid { grid-template-columns: 1fr; }
+            .demo-users { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">🎓</div>
+                    <div class="brand-info">
+                        <h1>CertiFolio Pro</h1>
+                        <p class="tagline">Professional Certificate Portfolio Platform</p>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="sync-status">
+                        <div class="sync-indicator"></div>
+                        <span>Auto-sync enabled • Last sync: <span id="last-sync-time">2 minutes ago</span></span>
+                    </div>
+                    <div class="user-menu">👤</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-container">
+                <button class="nav-tab active" onclick="showTab('dashboard')">
+                    📊 My Dashboard
+                </button>
+                <button class="nav-tab" onclick="showTab('explore')">
+                    🔍 Explore Portfolios
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- My Dashboard Tab -->
+    <div id="dashboard" class="tab-content active">
+        <div class="container">
+            <div class="dashboard-layout">
+                <div class="main-content">
+                    <!-- Personal Information -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                👤 Personal Information
+                            </h2>
+                            <button class="btn btn-primary" onclick="savePersonalInfo()">
+                                💾 Save Profile
+                            </button>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">👤 Full Name *</label>
+                                <input type="text" class="form-input" id="user-name" placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">📧 Email Address *</label>
+                                <input type="email" class="form-input" id="user-email" placeholder="your.email@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">📍 Location</label>
+                                <input type="text" class="form-input" id="user-location" placeholder="City, Country">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">💼 LinkedIn Profile</label>
+                                <input type="url" class="form-input" id="user-linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">📝 Professional Bio</label>
+                                <textarea class="form-textarea" id="user-bio" placeholder="Share your professional background, expertise, and career goals. This will be visible on your public portfolio."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Platform Connections -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                🌐 Learning Platform Connections
+                            </h2>
+                            <button class="btn btn-success" onclick="syncAllPlatforms()">
+                                🔄 Sync All Platforms
+                            </button>
+                        </div>
+                        <p style="color: var(--gray-600); margin-bottom: 2rem;">Connect your learning accounts to automatically sync certificates and achievements.</p>
+                        
+                        <div class="platforms-grid">
+                            <!-- Coursera -->
+                            <div class="platform-card connected" onclick="togglePlatform('coursera')">
+                                <div class="platform-header">
+                                    <div class="platform-logo coursera">C</div>
+                                    <div class="platform-info">
+                                        <h3>Coursera</h3>
+                                        <div class="platform-status status-connected">
+                                            ✅ Connected
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="platform-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-number">12</div>
+                                        <div class="stat-label">Certificates</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">340h</div>
+                                        <div class="stat-label">Hours</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">2</div>
+                                        <div class="stat-label">Specializations</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-secondary btn-full">
+                                    ⚙️ Manage Connection
+                                </button>
+                            </div>
+
+                            <!-- Udemy -->
+                            <div class="platform-card" onclick="connectPlatform('udemy')">
+                                <div class="platform-header">
+                                    <div class="platform-logo udemy">U</div>
+                                    <div class="platform-info">
+                                        <h3>Udemy</h3>
+                                        <div class="platform-status status-disconnected">
+                                            ⭕ Not Connected
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="platform-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-number">-</div>
+                                        <div class="stat-label">Certificates</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">-</div>
+                                        <div class="stat-label">Hours</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">-</div>
+                                        <div class="stat-label">Courses</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-full">
+                                    🔗 Connect Account
+                                </button>
+                            </div>
+
+                            <!-- edX -->
+                            <div class="platform-card" onclick="connectPlatform('edx')">
+                                <div class="platform-header">
+                                    <div class="platform-logo edx">X</div>
+                                    <div class="platform-info">
+                                        <h3>edX</h3>
+                                        <div class="platform-status status-disconnected">
+                                            ⭕ Not Connected
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="platform-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-number">-</div>
+                                        <div class="stat-label">Certificates</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">-</div>
+                                        <div class="stat-label">Hours</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">-</div>
+                                        <div class="stat-label">MicroMasters</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-full">
+                                    🔗 Connect Account
+                                </button>
+                            </div>
+
+                            <!-- LinkedIn Learning -->
+                            <div class="platform-card connected" onclick="togglePlatform('linkedin')">
+                                <div class="platform-header">
+                                    <div class="platform-logo linkedin">in</div>
+                                    <div class="platform-info">
+                                        <h3>LinkedIn Learning</h3>
+                                        <div class="platform-status status-connected">
+                                            ✅ Connected
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="platform-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-number">8</div>
+                                        <div class="stat-label">Certificates</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">95h</div>
+                                        <div class="stat-label">Hours</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">24</div>
+                                        <div class="stat-label">Skills</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-secondary btn-full">
+                                    ⚙️ Manage Connection
+                                </button>
+                            </div>
+
+                            <!-- AWS -->
+                            <div class="platform-card" onclick="connectPlatform('aws')">
+                                <div class="platform-header">
+                                    <div class="platform-logo aws">AWS</div>
+                                    <div class="platform-info">
+                                        <h3>AWS Training</h3>
+                                        <div class="platform-status status-disconnected">
+                                            ⭕ Not Connected
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="platform-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-number">-</div>
+                                        <div class="stat-label">Certifications</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">-</div>
+                                        <div class="stat-label">Digital Badges</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">-</div>
+                                        <div class="stat-label">Training Hours</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-full">
+                                    🔗 Connect Account
+                                </button>
+                            </div>
+
+                            <!-- Google Cloud -->
+                            <div class="platform-card" onclick="connectPlatform('google')">
+                                <div class="platform-header">
+                                    <div class="platform-logo google">G</div>
+                                    <div class="platform-info">
+                                        <h3>Google Cloud</h3>
+                                        <div class="platform-status status-disconnected">
+                                            ⭕ Not Connected
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="platform-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-number">-</div>
+                                        <div class="stat-label">Certifications</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">-</div>
+                                        <div class="stat-label">Skill Badges</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number">-</div>
+                                        <div class="stat-label">Quests</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-full">
+                                    🔗 Connect Account
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <!-- Quick Stats -->
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">
+                            📊 Portfolio Summary
+                        </h3>
+                        <div class="quick-stats">
+                            <div class="quick-stat">
+                                <div class="quick-stat-number" id="dashboard-total-certs">20</div>
+                                <div class="quick-stat-label">Total Certificates</div>
+                            </div>
+                            <div class="quick-stat">
+                                <div class="quick-stat-number" id="dashboard-total-hours">435</div>
+                                <div class="quick-stat-label">Learning Hours</div>
+                            </div>
+                            <div class="quick-stat">
+                                <div class="quick-stat-number" id="dashboard-platforms">2</div>
+                                <div class="quick-stat-label">Connected Platforms</div>
+                            </div>
+                            <div class="quick-stat">
+                                <div class="quick-stat-number" id="dashboard-skills">48</div>
+                                <div class="quick-stat-label">Skills Acquired</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 1.5rem;">
+                            <button class="btn btn-primary btn-full" onclick="previewPortfolio()">
+                                👁️ Preview My Portfolio
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">
+                            ⚡ Recent Activity
+                        </h3>
+                        <div id="activity-feed">
+                            <div class="activity-item">
+                                <div class="activity-icon">🏆</div>
+                                <div class="activity-content">
+                                    <h4>New certificate synced</h4>
+                                    <p class="activity-time">2 minutes ago</p>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">🔄</div>
+                                <div class="activity-content">
+                                    <h4>Coursera sync completed</h4>
+                                    <p class="activity-time">1 hour ago</p>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">⭐</div>
+                                <div class="activity-content">
+                                    <h4>Profile view milestone</h4>
+                                    <p class="activity-time">3 hours ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">
+                            🚀 Quick Actions
+                        </h3>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <button class="btn btn-secondary btn-full" onclick="exportPortfolio()">
+                                📄 Export Portfolio
+                            </button>
+                            <button class="btn btn-secondary btn-full" onclick="sharePortfolio()">
+                                🔗 Share Portfolio
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Explore Portfolios Tab -->
+    <div id="explore" class="tab-content">
+        <div class="container">
+            <section class="search-section">
+                <div class="search-hero">
+                    <h2>🌟 Discover Amazing Portfolios</h2>
+                    <p>Explore certificate portfolios from professionals worldwide. Get inspired and discover new learning opportunities.</p>
+                    
+                    <form id="search-form" class="search-form">
+                        <input 
+                            type="text" 
+                            id="user-input" 
+                            class="search-input" 
+                            placeholder="Enter User ID to explore their portfolio"
+                            required
+                        />
+                        <button type="submit" id="search-btn" class="search-btn">
+                            🔍 Explore Portfolio
+                        </button>
+                    </form>
+                    
+                    <div id="error-message" class="error hidden"></div>
+                    <div id="loading" class="loading hidden">
+                        <div class="loading-spinner"></div>
+                        <div>Loading portfolio...</div>
+                    </div>
+                    
+                    <h3 style="margin: 2rem 0 1rem 0; color: var(--gray-700);">Featured Portfolios</h3>
+                    <div class="demo-users">
+                        <div class="demo-user-card" onclick="loadUser('user1')">
+                            <div class="demo-avatar">AC</div>
+                            <div class="demo-name">Alex Chen</div>
+                            <div class="demo-title">Data Science Expert</div>
+                            <div class="demo-stats">
+                                <span>6 certificates</span>
+                                <span>750 hours</span>
+                            </div>
+                        </div>
+                        
+                        <div class="demo-user-card" onclick="loadUser('user2')">
+                            <div class="demo-avatar">SJ</div>
+                            <div class="demo-name">Sarah Johnson</div>
+                            <div class="demo-title">Digital Marketing Pro</div>
+                            <div class="demo-stats">
+                                <span>5 certificates</span>
+                                <span>320 hours</span>
+                            </div>
+                        </div>
+                        
+                        <div class="demo-user-card" onclick="loadUser('user3')">
+                            <div class="demo-avatar">MR</div>
+                            <div class="demo-name">Michael Rodriguez</div>
+                            <div class="demo-title">Security Specialist</div>
+                            <div class="demo-stats">
+                                <span>4 certificates</span>
+                                <span>380 hours</span>
+                            </div>
+                        </div>
+
+                        <div class="demo-user-card" onclick="loadUser('user4')">
+                            <div class="demo-avatar">EZ</div>
+                            <div class="demo-name">Emily Zhang</div>
+                            <div class="demo-title">Product Manager</div>
+                            <div class="demo-stats">
+                                <span>7 certificates</span>
+                                <span>450 hours</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Display -->
+            <section id="profile-display" class="profile-display hidden">
+                <button class="btn btn-secondary" onclick="backToExplore()" style="margin-bottom: 2rem;">
+                    ← Back to Explore
+                </button>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title" id="portfolio-title">Professional Portfolio</h2>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn btn-secondary" onclick="exportViewedPortfolio()">
+                                📄 Export
+                            </button>
+                            <button class="btn btn-primary" onclick="shareViewedPortfolio()">
+                                🔗 Share
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Info -->
+                    <div style="display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem; padding: 2rem; background: var(--gray-50); border-radius: 2rem;">
+                        <img id="profile-avatar" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary);" src="" alt="Profile" />
+                        <div style="flex: 1;">
+                            <h3 id="profile-name" style="font-size: 2rem; font-weight: 800; color: var(--gray-900); margin-bottom: 0.5rem;">User Name</h3>
+                            <p id="profile-email" style="color: var(--primary); font-weight: 600; margin-bottom: 0.5rem;">user@email.com</p>
+                            <p id="profile-bio" style="color: var(--gray-600);">Professional bio will appear here</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="stats-grid" style="margin-bottom: 2rem;">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-info">
+                                    <h3>Certificates</h3>
+                                    <div id="total-certificates" class="stat-value">0</div>
+                                </div>
+                                <div class="stat-icon">🏆</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-info">
+                                    <h3>Hours</h3>
+                                    <div id="total-hours" class="stat-value">0</div>
+                                </div>
+                                <div class="stat-icon">⏰</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-info">
+                                    <h3>Platforms</h3>
+                                    <div id="total-platforms" class="stat-value">0</div>
+                                </div>
+                                <div class="stat-icon">🌐</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-info">
+                                    <h3>Skills</h3>
+                                    <div id="total-skills" class="stat-value">0</div>
+                                </div>
+                                <div class="stat-icon">⭐</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificates and Sidebar -->
+                    <div class="dashboard-layout">
+                        <div class="main-content">
+                            <div>
+                                <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;">Professional Certificates</h3>
+                                <div id="certificates-grid" class="certificates-grid"></div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar">
+                            <div class="sidebar-card">
+                                <h4 class="sidebar-title">
+                                    ⭐ Top Skills
+                                </h4>
+                                <div id="skills-cloud" class="skills-cloud"></div>
+                            </div>
+
+                            <div class="sidebar-card">
+                                <h4 class="sidebar-title">
+                                    🌐 Learning Platforms
+                                </h4>
+                                <div id="platforms-list" class="platforms-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Application state
+        let currentUser = null;
+        let allCertificates = [];
+        let myProfile = JSON.parse(localStorage.getItem('myProfile')) || {};
+        let connectedPlatforms = JSON.parse(localStorage.getItem('connectedPlatforms')) || ['coursera', 'linkedin'];
+        let apiBaseUrl = window.location.origin;
+
+        // Tab Management
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (tabName === 'dashboard') {
+                loadDashboard();
+            }
+        }
+
+        // Dashboard Management
+        function loadDashboard() {
+            if (myProfile.name) {
+                document.getElementById('user-name').value = myProfile.name || '';
+                document.getElementById('user-email').value = myProfile.email || '';
+                document.getElementById('user-location').value = myProfile.location || '';
+                document.getElementById('user-linkedin').value = myProfile.linkedin || '';
+                document.getElementById('user-bio').value = myProfile.bio || '';
+            }
+            updateDashboardStats();
+            updateLastSyncTime();
+        }
+
+        function updateDashboardStats() {
+            const stats = calculatePortfolioStats();
+            document.getElementById('dashboard-total-certs').textContent = stats.certificates;
+            document.getElementById('dashboard-total-hours').textContent = stats.hours;
+            document.getElementById('dashboard-platforms').textContent = connectedPlatforms.length;
+            document.getElementById('dashboard-skills').textContent = stats.skills;
+        }
+
+        function calculatePortfolioStats() {
+            let certificates = 0;
+            let hours = 0;
+            let skills = 0;
+            
+            if (connectedPlatforms.includes('coursera')) {
+                certificates += 12;
+                hours += 340;
+                skills += 25;
+            }
+            
+            if (connectedPlatforms.includes('linkedin')) {
+                certificates += 8;
+                hours += 95;
+                skills += 23;
+            }
+            
+            return { certificates, hours, skills };
+        }
+
+        function updateLastSyncTime() {
+            const now = new Date();
+            document.getElementById('last-sync-time').textContent = `${Math.floor(Math.random() * 10) + 1} minutes ago`;
+        }
+
+        function savePersonalInfo() {
+            const profile = {
+                name: document.getElementById('user-name').value,
+                email: document.getElementById('user-email').value,
+                location: document.getElementById('user-location').value,
+                linkedin: document.getElementById('user-linkedin').value,
+                bio: document.getElementById('user-bio').value,
+                lastUpdated: new Date().toISOString()
+            };
+            
+            if (!profile.name || !profile.email) {
+                showNotification('Please fill in required fields (Name and Email)', 'error');
+                return;
+            }
+            
+            myProfile = profile;
+            localStorage.setItem('myProfile', JSON.stringify(myProfile));
+            showNotification('Profile saved successfully! 🎉', 'success');
+        }
+
+        // Platform Management
+        function connectPlatform(platformName) {
+            const platformCard = event.target.closest('.platform-card');
+            const button = platformCard.querySelector('.btn');
+            
+            button.innerHTML = '<div style="width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3); border-top: 2px solid white; border-radius: 50%; animation: spin 1s linear infinite; margin-right: 0.5rem;"></div>Connecting...';
+            button.disabled = true;
+            
+            showNotification(`🔗 Connecting to ${platformName}...`, 'info');
+            
+            setTimeout(() => {
+                connectedPlatforms.push(platformName);
+                localStorage.setItem('connectedPlatforms', JSON.stringify(connectedPlatforms));
+                
+                platformCard.classList.add('connected');
+                
+                const statusElement = platformCard.querySelector('.platform-status');
+                statusElement.innerHTML = '✅ Connected';
+                statusElement.className = 'platform-status status-connected';
+                
+                button.innerHTML = '⚙️ Manage Connection';
+                button.className = 'btn btn-secondary btn-full';
+                button.disabled = false;
+                
+                const statNumbers = platformCard.querySelectorAll('.stat-number');
+                statNumbers[0].textContent = Math.floor(Math.random() * 10) + 1;
+                statNumbers[1].textContent = `${Math.floor(Math.random() * 200) + 50}h`;
+                statNumbers[2].textContent = Math.floor(Math.random() * 5) + 1;
+                
+                updateDashboardStats();
+                showNotification(`✅ Successfully connected to ${platformName}!`, 'success');
+                addActivity(`Connected to ${platformName}`, 'just now');
+                
+                setTimeout(() => {
+                    showNotification(`🔄 Syncing certificates from ${platformName}...`, 'info');
+                    setTimeout(() => {
+                        showNotification(`📜 Found ${Math.floor(Math.random() * 5) + 1} new certificates from ${platformName}!`, 'success');
+                        addActivity(`Synced certificates from ${platformName}`, 'just now');
+                    }, 2000);
+                }, 1000);
+            }, 2500);
+        }
+
+        function togglePlatform(platformName) {
+            showNotification(`⚙️ Managing ${platformName} connection...`, 'info');
+        }
+
+        function syncAllPlatforms() {
+            showNotification('🔄 Syncing all platforms...', 'info');
+            
+            setTimeout(() => {
+                showNotification('✅ All platforms synced successfully!', 'success');
+                updateDashboardStats();
+                updateLastSyncTime();
+                addActivity('Synced all platforms', 'just now');
+            }, 3000);
+        }
+
+        function addActivity(message, time) {
+            const activityFeed = document.getElementById('activity-feed');
+            const newActivity = document.createElement('div');
+            newActivity.className = 'activity-item';
+            newActivity.innerHTML = `
+                <div class="activity-icon">🔄</div>
+                <div class="activity-content">
+                    <h4>${message}</h4>
+                    <p class="activity-time">${time}</p>
+                </div>
+            `;
+            activityFeed.insertBefore(newActivity, activityFeed.firstChild);
+            
+            const activities = activityFeed.querySelectorAll('.activity-item');
+            if (activities.length > 5) {
+                activities[activities.length - 1].remove();
+            }
+        }
+
+        // Portfolio Actions
+        function previewPortfolio() {
+            if (!myProfile.name) {
+                showNotification('Please save your personal information first', 'error');
+                return;
+            }
+            
+            showNotification('👁️ Opening portfolio preview...', 'info');
+            
+            const previewData = {
+                user: {
+                    ...myProfile,
+                    id: 'my-profile',
+                    profileImage: `https://via.placeholder.com/100x100/2563eb/white?text=${myProfile.name?.charAt(0) || 'U'}`
+                },
+                certificates: generateMockCertificates()
+            };
+            
+            showTab('explore');
+            showProfile(previewData);
+        }
+
+        function generateMockCertificates() {
+            const mockCerts = [];
+            
+            if (connectedPlatforms.includes('coursera')) {
+                mockCerts.push({
+                    id: 'mock_1',
+                    courseName: 'Data Science Specialization',
+                    platform: 'Coursera',
+                    institution: 'Johns Hopkins University',
+                    completionDate: '2024-08-15',
+                    verificationStatus: 'Verified',
+                    duration: '6 months',
+                    hours: 180,
+                    grade: '96%',
+                    skills: ['Data Science', 'R Programming', 'Machine Learning', 'Statistical Analysis']
+                });
+            }
+            
+            if (connectedPlatforms.includes('linkedin')) {
+                mockCerts.push({
+                    id: 'mock_2',
+                    courseName: 'Digital Marketing Foundations',
+                    platform: 'LinkedIn Learning',
+                    institution: 'LinkedIn',
+                    completionDate: '2024-07-20',
+                    verificationStatus: 'Verified',
+                    duration: '4 weeks',
+                    hours: 25,
+                    grade: 'Completed',
+                    skills: ['Digital Marketing', 'SEO', 'Social Media', 'Analytics']
+                });
+            }
+            
+            return mockCerts;
+        }
+
+        function exportPortfolio() {
+            showNotification('📄 Exporting portfolio...', 'info');
+            
+            const data = {
+                profile: myProfile,
+                connectedPlatforms: connectedPlatforms,
+                stats: calculatePortfolioStats(),
+                exportDate: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `portfolio-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            showNotification('✅ Portfolio exported successfully!', 'success');
+        }
+
+        function sharePortfolio() {
+            if (!myProfile.name) {
+                showNotification('Please save your profile first', 'error');
+                return;
+            }
+            
+            const url = `${window.location.origin}?portfolio=${myProfile.name.toLowerCase().replace(' ', '-')}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: `${myProfile.name}'s Professional Portfolio`,
+                    text: 'Check out my professional certificate portfolio!',
+                    url: url
+                });
+            } else {
+                navigator.clipboard.writeText(url);
+                showNotification('🔗 Portfolio link copied to clipboard!', 'success');
+            }
+        }
+
+        // Explore functionality
+        const searchForm = document.getElementById('search-form');
+        const userInput = document.getElementById('user-input');
+        const searchBtn = document.getElementById('search-btn');
+        const errorMessage = document.getElementById('error-message');
+        const loading = document.getElementById('loading');
+        const profileDisplay = document.getElementById('profile-display');
+
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" style="background: none; border: none; color: inherit; cursor: pointer; font-size: 1.2rem; margin-left: auto;">×</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.remove('hidden');
+            setTimeout(() => {
+                errorMessage.classList.add('hidden');
+            }, 5000);
+        }
+
+        function showLoading() {
+            loading.classList.remove('hidden');
+            searchBtn.disabled = true;
+        }
+
+        function hideLoading() {
+            loading.classList.add('hidden');
+            searchBtn.disabled = false;
+        }
+
+        function backToExplore() {
+            profileDisplay.classList.add('hidden');
+            document.querySelector('.search-section').style.display = 'block';
+            userInput.value = '';
+        }
+
+        function showProfile(userData) {
+            currentUser = userData.user;
+            allCertificates = userData.certificates || [];
+            
+            document.querySelector('.search-section').style.display = 'none';
+            profileDisplay.classList.remove('hidden');
+            
+            populateProfile(userData);
+        }
+
+        async function fetchUserData(userId) {
+            try {
+                const response = await fetch(`${apiBaseUrl}/api/certificates/${userId}`);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                const data = await response.json();
+                
+                if (!data.success) {
+                    throw new Error(data.message || 'User not found');
+                }
+                
+                return data.data;
+            } catch (error) {
+                console.error('API Error:', error);
+                throw error;
+            }
+        }
+
+        function populateProfile(userData) {
+            const user = userData.user;
+            const certificates = userData.certificates || [];
+            
+            document.getElementById('portfolio-title').textContent = `${user.name}'s Portfolio`;
+            document.getElementById('profile-avatar').src = user.profileImage || `https://via.placeholder.com/100x100/2563eb/white?text=${user.name.charAt(0)}`;
+            document.getElementById('profile-name').textContent = user.name;
+            document.getElementById('profile-email').textContent = user.email;
+            document.getElementById('profile-bio').textContent = user.bio || `Professional with ${certificates.length} verified certificates`;
+            
+            const platforms = [...new Set(certificates.map(cert => cert.platform))];
+            const skills = [...new Set(certificates.flatMap(cert => cert.skills || []))];
+            const totalHours = certificates.reduce((sum, cert) => sum + (cert.hours || 0), 0);
+            
+            document.getElementById('total-certificates').textContent = certificates.length;
+            document.getElementById('total-hours').textContent = totalHours.toLocaleString();
+            document.getElementById('total-platforms').textContent = platforms.length;
+            document.getElementById('total-skills').textContent = skills.length;
+            
+            renderCertificates(certificates);
+            renderSkills(skills, certificates);
+            renderPlatforms(platforms, certificates);
+        }
+
+        function renderCertificates(certificates) {
+            const container = document.getElementById('certificates-grid');
+            container.innerHTML = '';
+            
+            if (certificates.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--gray-500);">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">📜</div>
+                        <h3>No certificates found</h3>
+                        <p>This portfolio doesn't have any certificates yet.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            certificates.forEach(cert => {
+                const card = document.createElement('div');
+                card.className = 'certificate-card';
+                
+                const statusClass = `status-${cert.verificationStatus.toLowerCase()}`;
+                
+                card.innerHTML = `
+                    <div class="cert-header">
+                        📜
+                        <div class="cert-badges">
+                            <span class="cert-badge platform-badge">${cert.platform}</span>
+                            <span class="cert-badge status-badge ${statusClass}">${cert.verificationStatus}</span>
+                        </div>
+                    </div>
+                    <div class="cert-content">
+                        <h4 class="cert-title">${cert.courseName}</h4>
+                        <p class="cert-institution">${cert.institution || cert.platform}</p>
+                        <div class="cert-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Completed</span>
+                                <span class="meta-value">${formatDate(cert.completionDate)}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Duration</span>
+                                <span class="meta-value">${cert.duration || 'N/A'}</span>
+                            </div>
+                            ${cert.grade ? `
+                            <div class="meta-item">
+                                <span class="meta-label">Grade</span>
+                                <span class="meta-value">${cert.grade}</span>
+                            </div>
+                            ` : ''}
+                            <div class="meta-item">
+                                <span class="meta-label">Hours</span>
+                                <span class="meta-value">${cert.hours || 0}h</span>
+                            </div>
+                        </div>
+                        <div class="cert-skills">
+                            ${cert.skills.slice(0, 3).map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                            ${cert.skills.length > 3 ? `<span class="skill-tag" style="background: var(--gray-300); color: var(--gray-700);">+${cert.skills.length - 3}</span>` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        function renderSkills(skills, certificates) {
+            const container = document.getElementById('skills-cloud');
+            container.innerHTML = '';
+            
+            if (skills.length === 0) {
+                container.innerHTML = '<p style="color: var(--gray-500); text-align: center;">No skills data available</p>';
+                return;
+            }
+            
+            const skillCounts = {};
+            certificates.forEach(cert => {
+                cert.skills?.forEach(skill => {
+                    skillCounts[skill] = (skillCounts[skill] || 0) + 1;
+                });
+            });
+            
+            const topSkills = Object.entries(skillCounts)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 12);
+            
+            topSkills.forEach(([skill, count]) => {
+                const skillElement = document.createElement('div');
+                skillElement.className = 'skill-item';
+                skillElement.textContent = `${skill} (${count})`;
+                container.appendChild(skillElement);
+            });
+        }
+
+        function renderPlatforms(platforms, certificates) {
+            const container = document.getElementById('platforms-list');
+            container.innerHTML = '';
+            
+            if (platforms.length === 0) {
+                container.innerHTML = '<p style="color: var(--gray-500); text-align: center;">No platform data available</p>';
+                return;
+            }
+            
+            const platformCounts = {};
+            certificates.forEach(cert => {
+                platformCounts[cert.platform] = (platformCounts[cert.platform] || 0) + 1;
+            });
+            
+            platforms.forEach(platform => {
+                const platformElement = document.createElement('div');
+                platformElement.className = 'platform-item';
+                platformElement.innerHTML = `
+                    <span>${platform}</span>
+                    <span style="background: var(--primary); color: var(--white); padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 600;">${platformCounts[platform]}</span>
+                `;
+                container.appendChild(platformElement);
+            });
+        }
+
+        function exportViewedPortfolio() {
+            if (!currentUser) return;
+            showNotification('📄 Exporting portfolio...', 'info');
+            
+            const data = {
+                user: currentUser,
+                certificates: allCertificates,
+                exportDate: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${currentUser.name.replace(/\s+/g, '-').toLowerCase()}-portfolio.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            showNotification('✅ Portfolio exported successfully!', 'success');
+        }
+
+        function shareViewedPortfolio() {
+            if (!currentUser) return;
+            
+            const url = `${window.location.origin}?user=${currentUser.id}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: `${currentUser.name}'s Professional Portfolio`,
+                    text: `Check out ${currentUser.name}'s professional certificate portfolio!`,
+                    url: url
+                });
+            } else {
+                navigator.clipboard.writeText(url);
+                showNotification('🔗 Portfolio link copied to clipboard!', 'success');
+            }
+        }
+
+        // Event listeners
+        searchForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userId = userInput.value.trim();
+            
+            if (!userId) {
+                showError('Please enter a User ID');
+                return;
+            }
+            
+            showLoading();
+            
+            try {
+                const userData = await fetchUserData(userId);
+                hideLoading();
+                showProfile(userData);
+            } catch (error) {
+                hideLoading();
+                showError(error.message || 'Failed to load portfolio. Make sure the server is running and try again.');
+            }
+        });
+
+        function loadUser(userId) {
+            userInput.value = userId;
+            searchForm.dispatchEvent(new Event('submit'));
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDashboard();
+            
+            // Check server connection
+            fetch(`${apiBaseUrl}/api/health`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'healthy') {
+                        showNotification('✅ Connected to server successfully!', 'success');
+                        console.log('🚀 CertiFolio Pro connected to backend!');
+                        console.log(`📊 Server status: ${data.status}`);
+                        console.log(`👥 Available users: ${data.totalUsers}`);
+                    }
+                })
+                .catch(error => {
+                    showNotification('⚠️ Server connection failed. Some features may not work.', 'error');
+                    console.error('Server connection error:', error);
+                });
+            
+            // Check for URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const userParam = urlParams.get('user');
+            if (userParam) {
+                showTab('explore');
+                setTimeout(() => loadUser(userParam), 500);
+            }
+        });
+
+        // Update sync time periodically
+        setInterval(updateLastSyncTime, 60000);
+
+        console.log('🚀 CertiFolio Pro loaded successfully!');
+        console.log('✨ Features: Auto-sync, Portfolio management, Professional display');
+        console.log('🔗 Backend API:', apiBaseUrl);
+    </script>
+</body>
+</html>
